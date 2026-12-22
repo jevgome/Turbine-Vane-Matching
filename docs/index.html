@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turbine Vane Matching</title>
+<meta name="description" content="Enter vane classes and see where each vane should go around the ring.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%232a78d6' stroke-width='6' stroke-dasharray='5 3.64'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Turbine vane matching</h1>
+  <p>Enter each vane's CC and CV class to see where it should go in the ring, so the gaps between vanes are as equal as possible.</p>
+</header>
+
+<main>
+  <section id="input" aria-labelledby="input-title">
+    <div class="head"><h2 id="input-title">Vanes</h2><span id="count" class="muted"></span></div>
+    <div class="tools">
+      <button type="button" id="example">Example</button>
+      <button type="button" id="paste-toggle" aria-expanded="false" aria-controls="paste-box">Paste list</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+    <div id="paste-box" hidden>
+      <label for="paste-text">One vane per line: id, CC, CV</label>
+      <textarea id="paste-text" rows="5" spellcheck="false" autocapitalize="off" placeholder="V1, 4, 6&#10;V2, 5, 3"></textarea>
+      <button type="button" id="paste-apply">Replace list</button>
+    </div>
+    <div class="cols" aria-hidden="true"><span>Vane id</span><span>CC class</span><span>CV class</span></div>
+    <ol id="rows"></ol>
+    <button type="button" id="add" class="wide">+ Add vane</button>
+    <p class="muted note">Class numbers must be evenly spaced steps. Measured areas also work. Your list stays on this device.</p>
+  </section>
+
+  <section id="result" aria-labelledby="result-title" hidden>
+    <div class="head"><h2 id="result-title" tabindex="-1">Where each vane goes</h2></div>
+    <p id="stale" role="status" hidden>The list has changed. Tap Match vanes to update.</p>
+    <div class="ring-wrap">
+      <svg id="ring" viewBox="0 0 400 400" role="img" aria-label="Ring of vanes. The same order is in the slot list below."></svg>
+      <div id="centre" aria-live="polite"></div>
+    </div>
+    <div class="stepper">
+      <button type="button" id="prev" aria-label="Previous slot">&#8249; Prev</button>
+      <button type="button" id="flip"></button>
+      <button type="button" id="next" aria-label="Next slot">Next &#8250;</button>
+    </div>
+    <ul class="legend">
+      <li><i class="hi"></i>Gap above average</li>
+      <li><i class="lo"></i>Gap below average</li>
+    </ul>
+    <p class="muted note">Tap the ring to pick a slot. Longer bars are further from average. Each vane's CC side faces the CV side of the next slot.</p>
+    <dl id="stats"></dl>
+    <p id="verdict" class="muted note"></p>
+    <div class="head"><h3>Slot list</h3><button type="button" id="copy">Copy</button></div>
+    <table>
+      <thead><tr><th>Slot</th><th>Vane</th><th>CC</th><th>CV</th><th>Gap to next</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="muted">
+  Demo only. Assumes gap = CC of one vane + CV of the next. Check that against your own procedure before using it on real parts.
+  <a href="https://github.com/jevgome/Turbine-Vane-Matching">Source and Excel add-in</a>
+</footer>
+
+<div id="bar">
+  <p id="error" role="alert"></p>
+  <button type="button" id="go">Match vanes</button>
+</div>
+<script src="matcher.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
